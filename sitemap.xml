@@ -73,10 +73,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://oj.didapipa.com/study</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://oj.didapipa.com/system</loc>
     <priority>0.5</priority>
   </url>
@@ -6974,7 +6970,7 @@
   </url>
   <url>
     <loc>https://oj.didapipa.com/discuss/92</loc>
-    <lastmod>2026-11-05T07:03:25.330Z</lastmod>
+    <lastmod>2026-11-21T15:04:00.739Z</lastmod>
   </url>
   <url>
     <loc>https://oj.didapipa.com/discuss/93</loc>
