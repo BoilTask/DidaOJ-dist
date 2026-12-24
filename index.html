@@ -25,11 +25,38 @@
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <!-- 站点级默认 SEO 元信息：页面级内容由 src/util/seo.ts 在运行时覆盖（标题、描述、canonical、JSON-LD） -->
   <meta name="description" content="DidaOJ 是一个在线评测系统（Online Judge），提供编程题目练习、比赛、讨论、题单与代码评测等功能，支持多种编程语言。" />
   <meta name="keywords" content="DidaOJ,在线评测系统,OJ,编程题库,算法竞赛,代码评测,刷题" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0052d9" />
+  <!-- 首屏防闪白：在样式与应用脚本之前确定主题；存储键与取值必须与 src/util/theme.ts 保持一致 -->
+  <script>
+    (function () {
+      var mode = "system";
+      var prefersDark = false;
+      try {
+        prefersDark =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var stored = localStorage.getItem("dida-theme-mode");
+        if (stored === "light" || stored === "dark" || stored === "system") {
+          mode = stored;
+        }
+      } catch (error) {
+        // localStorage 被禁用时按跟随系统处理，页面仍能正常使用
+      }
+      var resolved = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+      document.documentElement.setAttribute("theme-mode", resolved);
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.setAttribute("content", resolved);
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", resolved === "dark" ? "#181818" : "#0052d9");
+      }
+    })();
+  </script>
   <meta property="og:site_name" content="DidaOJ" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:type" content="website" />
@@ -55,7 +82,7 @@
   </script>
   <link rel="preconnect" href="https://r2-oj.didapipa.com" crossorigin />
   <link rel="dns-prefetch" href="https://r2-oj.didapipa.com" />
-  <script type="module" crossorigin src="/assets/index-DlrjUEnt.js"></script>
+  <script type="module" crossorigin src="/assets/index-BWJzR7P7.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-vue-Bk8es0Qk.js">
   <link rel="modulepreload" crossorigin href="/assets/vite-preload-ckwbz45p.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-common-CbCCU_Op.js">
@@ -66,7 +93,7 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-echarts-DuYGghsw.js">
   <link rel="stylesheet" crossorigin href="/assets/vendor-tdesign-DsryMCgq.css">
   <link rel="stylesheet" crossorigin href="/assets/vendor-hljs-ZgkIHsf0.css">
-  <link rel="stylesheet" crossorigin href="/assets/index-C0C0tS2Y.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-D2yp4CAH.css">
 </head>
 <body>
 <div id="app"></div>
